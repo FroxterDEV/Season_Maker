@@ -32,10 +32,10 @@ public class Logic {
     }
 
     //Create folders function
-    public void createFolders(String path, JTextField txtPrefix, JSpinner spnTotalSeasons, JCheckBox chkIncSeason0, Component parent) {
+    public void createFolders(String path, JTextField txtPrefix, JSpinner spnFromSeasons, JSpinner spnToSeasons, Component parent) {
         try {
-            int startFrom = chkIncSeason0.isSelected() ? 0 : 1;
-            int totalSeasons = (Integer) spnTotalSeasons.getValue() + 1;
+            int startFrom = (Integer) spnFromSeasons.getValue();
+            int totalSeasons = (Integer) spnToSeasons.getValue() + 1;
 
             for(int i = startFrom; i < totalSeasons; i++){
                 String folderName = txtPrefix.getText() + i;

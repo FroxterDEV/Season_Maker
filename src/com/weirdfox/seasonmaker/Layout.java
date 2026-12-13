@@ -14,27 +14,25 @@ public class Layout extends JPanel {
 
         //Lines
         JPanel prefixLayout = new JPanel(new FlowLayout());
-        JPanel incSeason0Layout = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JPanel totalSeasonsLayout = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JPanel spnSeasonsLayout = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JPanel labelLocationLayout = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JPanel locationLayout = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JPanel makeLayout = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 
         //Labels
         JLabel lblPrefix = new JLabel("Prefix:");
-        JLabel lblIncSeason0 = new JLabel("Include season 0:");
-        JLabel lblTotalSeasons = new JLabel("Total seasons:");
+        JLabel lblFrom = new JLabel("From:");
+        JLabel lblTo = new JLabel("To:");
         JLabel lblLocation = new JLabel("Location:");
 
         //Prefix field
         JTextField txtPrefix = new JTextField(30);
 
-        //Include season 0 checkbox
-        JCheckBox chkIncSeason0 = new JCheckBox();
-
         //Total seasons number
-        JSpinner spnTotalSeasons = new JSpinner(new SpinnerNumberModel(1, 1, 128, 1));
-        spnTotalSeasons.setPreferredSize(new Dimension(60, 20));
+        JSpinner spnFromSeasons = new JSpinner(new SpinnerNumberModel(1, 0, 4096, 1));
+        spnFromSeasons.setPreferredSize(new Dimension(60, 20));
+        JSpinner spnToSeasons = new JSpinner(new SpinnerNumberModel(1, 1, 4096, 1));
+        spnToSeasons.setPreferredSize(new Dimension(60, 20));
 
         //Location field
         JFileChooser fcLocation = new JFileChooser();
@@ -53,11 +51,10 @@ public class Layout extends JPanel {
         prefixLayout.add(lblPrefix);
         prefixLayout.add(txtPrefix);
 
-        incSeason0Layout.add(lblIncSeason0);
-        incSeason0Layout.add(chkIncSeason0);
-
-        totalSeasonsLayout.add(lblTotalSeasons);
-        totalSeasonsLayout.add(spnTotalSeasons);
+        spnSeasonsLayout.add(lblFrom);
+        spnSeasonsLayout.add(spnFromSeasons);
+        spnSeasonsLayout.add(lblTo);
+        spnSeasonsLayout.add(spnToSeasons);
 
         labelLocationLayout.add(lblLocation);
 
@@ -68,8 +65,7 @@ public class Layout extends JPanel {
 
         //Adding elements
         add(prefixLayout);
-        add(incSeason0Layout);
-        add(totalSeasonsLayout);
+        add(spnSeasonsLayout);
         add(labelLocationLayout);
         add(locationLayout);
         add(makeLayout);
@@ -79,7 +75,7 @@ public class Layout extends JPanel {
             path = mainLogic.chooseFolder(fcLocation, this, btnMakeFolders, txtFolderChoose);
         });
         btnMakeFolders.addActionListener(e-> {
-            mainLogic.createFolders(path, txtPrefix, spnTotalSeasons, chkIncSeason0, this);
+            mainLogic.createFolders(path, txtPrefix, spnFromSeasons, spnToSeasons, this);
         });
     }
 

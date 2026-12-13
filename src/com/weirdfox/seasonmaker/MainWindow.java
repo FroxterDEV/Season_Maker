@@ -9,7 +9,7 @@ public class MainWindow extends JFrame {
 
     //Adding window properties and layout
     public MainWindow() {
-        setTitle("Season Maker v1.0");
+        setTitle("Season Maker v1.1");
         setResizable(false);
         setSize(WIDTH, HEIGHT);
         setLocationRelativeTo(null);
